@@ -13,6 +13,7 @@ sudo apt install ros-jazzy-ros-gz ros-jazzy-gz-ros2-control ros-jazzy-ros2-contr
 cd ~/ros2_ws   
 colcon build --symlink-install
 source install/setup.bash
+```
 
 Source both setup files in every new terminal, from workspace root.Full launch (Simulation + GUI + Bridge + micro-ROS Agent)Ensure launch/control.launch.py exists inside arm_control and is registered in setup.py:Bashros2 launch arm_control control.launch.py
 This launches:arm_description simulation (simulation.launch.py) with Gazebo and RViz.arm_gui to adjust sliders and click Send target (publishes a single four-joint point with duration 2 seconds).hardware_bridge configured with /servo_angles and enabled:=True (with a TimerAction + SetParameter safeguard).micro_ros_agent over serial on /dev/ttyACM0 (override with serial_dev:=/dev/ttyUSB0 or servo_topic:=/servo_angle if needed).Confirm both controllers are active with ros2 control list_controllers, and check /joint_states for simulated feedback.Standalone commands & micro-ROS verificationIf you run nodes separately or inspect topics:ros2 topic list -t and ros2 topic info /servo_angles -vDefault bridge assumption: /servo_angles, std_msgs/msg/Int32MultiArray, two angles in degrees (joint1 then joint2), zero offset at 90 degrees. Supported array types: int32, int16, float32, float64.Toggle publishing dynamically if needed:Bashros2 param set /hardware_bridge enabled true
