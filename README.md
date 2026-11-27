@@ -10,7 +10,7 @@ With ROS 2 Jazzy Desktop already installed:
 source /opt/ros/jazzy/setup.bash
 sudo apt update
 sudo apt install ros-jazzy-ros-gz ros-jazzy-gz-ros2-control ros-jazzy-ros2-controllers ros-jazzy-xacro python3-tk python3-colcon-common-extensions
-cd ~/ros2_ws   # أو مسار الـ workspace الخاصة بك
+cd ~/ros2_ws 
 colcon build --symlink-install
 source install/setup.bash
 ```
