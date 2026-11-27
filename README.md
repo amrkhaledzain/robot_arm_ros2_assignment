@@ -51,12 +51,7 @@ Disabling only stops new commands; it is not a physical emergency stop. Use an a
 
 The hardware bridge intentionally accepts one trajectory point only (GUI format) and sends the target immediately; the simulation interpolates over 2 seconds. Matching targets do not imply synchronized physical motion or real feedback. For timed hardware trajectories implement interpolation or compatible servo firmware. Do not publish dummy hardware feedback to `/joint_states`, since simulated state is used for RViz.
 
-## Submission checklist
 
-- [x] Build and launch on your Jazzy machine; confirm Gazebo and RViz move together.
-- [ ] Verify actual firmware message type/topic, add firmware and board pin mapping table.
-- [ ] Demonstrate at least 2 physical servos with the same GUI command.
-- [ ] Replace placeholder maintainer info; upload repository and submit its link.
 
 ## Wiring table
 
