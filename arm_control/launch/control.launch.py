@@ -69,8 +69,8 @@ def generate_launch_description():
         declare_serial_dev,
         declare_servo_topic,
         simulation_launch,
-        arm_gui_node,
+        #arm_gui_node,
         hardware_bridge_node,
         enable_bridge_param,
-        micro_ros_agent,
+        #micro_ros_agent,
     ])
